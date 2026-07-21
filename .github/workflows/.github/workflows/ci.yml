@@ -1,0 +1,18 @@
+name: Continuous Integration
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  artifact-check:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Artifact Check
+        shell: cmd
+        run: scripts\check_artifact.cmd
+        
